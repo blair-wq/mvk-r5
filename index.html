@@ -374,7 +374,7 @@ function poster(c,i,live){
 function renderWall(){
   if(!loaded)return;
   const list=C.map((c,i)=>[c,i]).filter(([c])=>!onlyShort||shortlist.has(c.key));
-  $('count').textContent=C.length?t('count',{n:C.length}):'';
+  $('count').textContent=C.length>1?t('count',{n:C.length}):C.length===1?t('stat1'):'';
   $('tools').innerHTML=C.length?`<button class="tbtn" type="button" data-f="all" aria-pressed="${!onlyShort}">${esc(t('everyone'))}</button><button class="tbtn" type="button" data-f="short" aria-pressed="${onlyShort}">${esc(t('shortlist',{n:[...shortlist].filter(k=>C.some(c=>c.key===k)).length}))}</button>`:'';
   $('wall').innerHTML=!C.length?`<div class="empty"><h3>${esc(t('emptyT'))}</h3><p>${esc(t('emptyP'))}</p><p style="margin-top:14px"><a class="btn red" href="#run">${esc(t('run'))}</a></p></div>`
     :list.length?list.map(([c,i])=>poster(c,i)).join(''):`<div class="empty"><h3>${esc(t('slEmptyT'))}</h3><p>${esc(t('slEmptyP'))}</p></div>`;
