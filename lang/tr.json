@@ -148,5 +148,8 @@
 "tg_fair": "Adil ve sakin",
 "tg_rules": "Net ittifak kuralları",
 "tg_diplomacy": "Diğer ittifaklarla diplomasi",
-"tg_social": "Eğlence ve sosyallik"
+"tg_social": "Eğlence ve sosyallik",
+"trLoading": "Çevriliyor…",
+"trOrig": "Orijinali göster",
+"trErr": "Şu anda çevrilemedi. Birazdan tekrar dene."
 }

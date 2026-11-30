@@ -148,5 +148,8 @@
 "tg_fair": "Igazságos és nyugodt",
 "tg_rules": "Világos szövetségi szabályok",
 "tg_diplomacy": "Diplomácia más szövetségekkel",
-"tg_social": "Szórakozás és közösség"
+"tg_social": "Szórakozás és közösség",
+"trLoading": "Fordítás…",
+"trOrig": "Eredeti mutatása",
+"trErr": "Most nem sikerült lefordítani. Próbáld újra kicsit később."
 }

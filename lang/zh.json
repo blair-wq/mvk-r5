@@ -148,5 +148,8 @@
 "tg_fair": "公平冷静",
 "tg_rules": "联盟规则清晰",
 "tg_diplomacy": "与其他联盟外交",
-"tg_social": "欢乐与社交"
+"tg_social": "欢乐与社交",
+"trLoading": "正在翻译…",
+"trOrig": "查看原文",
+"trErr": "暂时无法翻译。请稍后再试。"
 }

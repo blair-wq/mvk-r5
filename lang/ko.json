@@ -148,5 +148,8 @@
 "tg_fair": "공정하고 침착함",
 "tg_rules": "명확한 연맹 규칙",
 "tg_diplomacy": "타 연맹과의 외교",
-"tg_social": "재미와 친목"
+"tg_social": "재미와 친목",
+"trLoading": "번역 중…",
+"trOrig": "원문 보기",
+"trErr": "지금은 번역할 수 없어요. 잠시 후 다시 시도하세요."
 }

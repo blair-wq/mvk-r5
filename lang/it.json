@@ -148,5 +148,8 @@
 "tg_fair": "Giusto e calmo",
 "tg_rules": "Regole chiare",
 "tg_diplomacy": "Diplomazia con altre alleanze",
-"tg_social": "Divertimento e socialità"
+"tg_social": "Divertimento e socialità",
+"trLoading": "Traduzione in corso…",
+"trOrig": "Mostra originale",
+"trErr": "Impossibile tradurre ora. Riprova tra poco."
 }

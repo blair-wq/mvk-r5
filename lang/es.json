@@ -148,5 +148,8 @@
 "tg_fair": "Justo y calmado",
 "tg_rules": "Normas claras de alianza",
 "tg_diplomacy": "Diplomacia con otras alianzas",
-"tg_social": "Diversión y buen ambiente"
+"tg_social": "Diversión y buen ambiente",
+"trLoading": "Traduciendo…",
+"trOrig": "Ver original",
+"trErr": "No se pudo traducir ahora. Inténtalo de nuevo en un momento."
 }

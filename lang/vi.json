@@ -148,5 +148,8 @@
 "tg_fair": "Công bằng và điềm tĩnh",
 "tg_rules": "Luật liên minh rõ ràng",
 "tg_diplomacy": "Ngoại giao với liên minh khác",
-"tg_social": "Vui vẻ và gắn kết"
+"tg_social": "Vui vẻ và gắn kết",
+"trLoading": "Đang dịch…",
+"trOrig": "Xem bản gốc",
+"trErr": "Không dịch được lúc này. Thử lại sau chút nữa."
 }

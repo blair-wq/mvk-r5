@@ -148,5 +148,8 @@
 "tg_fair": "Fair und ruhig",
 "tg_rules": "Klare Allianzregeln",
 "tg_diplomacy": "Diplomatie mit anderen Allianzen",
-"tg_social": "Spaß und Gemeinschaft"
+"tg_social": "Spaß und Gemeinschaft",
+"trLoading": "Wird übersetzt…",
+"trOrig": "Original anzeigen",
+"trErr": "Übersetzen gerade nicht möglich. Versuch es gleich nochmal."
 }

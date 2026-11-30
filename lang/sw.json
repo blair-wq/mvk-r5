@@ -148,5 +148,8 @@
 "tg_fair": "Mwenye haki na mtulivu",
 "tg_rules": "Sheria wazi za muungano",
 "tg_diplomacy": "Diplomasia na miungano mingine",
-"tg_social": "Burudani na urafiki"
+"tg_social": "Burudani na urafiki",
+"trLoading": "Inatafsiri…",
+"trOrig": "Onyesha asili",
+"trErr": "Imeshindwa kutafsiri sasa. Jaribu tena baada ya muda mfupi."
 }
