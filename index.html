@@ -33,7 +33,7 @@ button,input,textarea{font:inherit}
 .sign h1{font-size:clamp(40px,7vw,68px);color:#fff;-webkit-text-stroke:2px #0a1820;paint-order:stroke fill;text-shadow:0 3px 0 #0a1820,0 0 18px rgba(255,170,60,.35)}
 .sign h1 span{color:var(--gold)}
 .sign p{max-width:60ch;font-size:17px;font-weight:800;color:var(--cream)}
-.stamp{position:absolute;right:clamp(16px,4vw,44px);bottom:-22px;transform:rotate(-8deg);border:4px solid var(--woodedge);color:#2a1606;background:var(--gold);font:30px/1 'Lilita One',sans-serif;padding:8px 14px;border-radius:12px;box-shadow:0 5px 0 #1a0e05}
+.stamp{direction:ltr;unicode-bidi:isolate;position:absolute;right:clamp(16px,4vw,44px);bottom:-22px;transform:rotate(-8deg);border:4px solid var(--woodedge);color:#2a1606;background:var(--gold);font:30px/1 'Lilita One',sans-serif;padding:8px 14px;border-radius:12px;box-shadow:0 5px 0 #1a0e05}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 18px;border-radius:999px;border:3px solid var(--woodedge);font:400 17px 'Lilita One',sans-serif;letter-spacing:.5px;text-decoration:none;cursor:pointer;box-shadow:0 4px 0 #1a0e05}
 .btn.red{background:var(--gold);color:#2a1606}
@@ -180,15 +180,29 @@ dialog::backdrop{background:rgba(6,16,24,.78)}
 .online{display:block;margin-top:8px;font-size:14px;line-height:1.35;font-weight:800;color:#5e3818}
 .online b{display:block;font:400 12px/1.2 'Lilita One',sans-serif;letter-spacing:.5px;color:#86542b;margin-bottom:2px}
 .tags .tagc{border-radius:8px;padding:4px 9px;line-height:1.25}
+.sign .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.langw{flex:none;display:flex;align-items:center;gap:4px;background:rgba(8,20,28,.85);border:2px solid var(--gold);border-radius:999px;padding:2px 10px;color:var(--gold2);font-size:13px;max-width:46vw;margin-right:18px}
+.langw select{-webkit-appearance:none;appearance:none;background:transparent;border:0;padding:0;margin:0;color:var(--gold2);font:800 14px Nunito,sans-serif;min-height:34px;max-width:130px;text-overflow:ellipsis;outline:none;cursor:pointer}
+.langw select option{color:#2a1606}
+.langw .car{font-size:10px;pointer-events:none}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.tr{margin-top:14px;display:inline-flex}
+[dir=rtl] .sign::before{left:auto;right:14px}[dir=rtl] .langw{margin-right:0;margin-left:18px}
+[dir=rtl] .card ul,[dir=rtl] .send ol,[dir=rtl] .sheet ol{padding-left:0;padding-right:1.3em}
+[dir=rtl] .stamp{right:auto;left:clamp(16px,4vw,44px)}
+[dir=rtl] .sheet .x{float:left}[dir=rtl] .star{right:auto;left:10px}[dir=rtl] .you{left:auto;right:10px}
 </style>
 </head>
 <body>
 <header class="band">
   <div class="wrap">
     <div class="sign">
-      <p class="kick">MVK alliance</p>
-      <h1>Who should lead <span>MVK</span>?</h1>
-      <p>We are picking a new R5 and anyone in the alliance can run. Put yourself forward, or find the candidate who matches what you want, then cast your vote in the game.</p>
+      <div class="top">
+        <p class="kick" data-i="kick">MVK alliance</p>
+        <label class="langw"><span class="vh" data-i="lang">Language</span><span aria-hidden="true">&#127760;</span><select id="lang"></select><span class="car" aria-hidden="true">&#9662;</span></label>
+      </div>
+      <h1 data-ih="h1">Who should lead <span>MVK</span>?</h1>
+      <p data-i="intro">We are picking a new R5 and anyone in the alliance can run. Put yourself forward, or find the candidate who matches what you want, then cast your vote in the game.</p>
       <p class="countdown" id="countdown" hidden></p>
       <div class="stamp" aria-hidden="true">R5?</div>
     </div>
@@ -196,26 +210,26 @@ dialog::backdrop{background:rgba(6,16,24,.78)}
   </div>
 </header>
 
-<nav class="switch" id="switch" aria-label="Choose what to do">
+<nav class="switch" id="switch" hidden>
   <a href="#run" data-v="run" id="swRun">Run for R5</a>
-  <a href="#find" data-v="find">Find your R5</a>
+  <a href="#find" data-v="find" data-i="find">Find your R5</a>
 </nav>
 <main>
   <section class="band view" id="v-home">
     <div class="wrap">
       <div class="choices">
-        <a class="choice run" href="#run" id="chRun">
+        <a class="choice run" href="#run">
           <span class="big" aria-hidden="true">R5</span>
           <h2 id="chRunT">Run for R5</h2>
-          <p id="chRunP">Make your campaign poster, share your pitch, screenshots and video, and put yourself on the wall.</p>
-          <span class="go" id="chRunGo">Start my campaign</span>
+          <p id="chRunP"></p>
+          <span class="go" id="chRunGo"></span>
         </a>
         <a class="choice find" href="#find">
           <span class="big" aria-hidden="true">?</span>
-          <h2>Find your R5</h2>
-          <p>Tell us what matters to you, see who matches, and read every candidate's pitch.</p>
+          <h2 data-i="find">Find your R5</h2>
+          <p data-i="findText"></p>
           <span class="stat" id="chStat"></span>
-          <span class="go">Meet the candidates</span>
+          <span class="go" data-i="findGo"></span>
         </a>
       </div>
     </div>
@@ -224,103 +238,78 @@ dialog::backdrop{background:rgba(6,16,24,.78)}
   <div class="view" id="v-find" hidden>
   <section class="band matchsec" id="match">
     <div class="wrap">
-      <div class="head"><h2>What matters to you?</h2><p>Tap a few and see who matches</p></div>
+      <div class="head"><h2 data-i="matters"></h2><p data-i="mattersSub"></p></div>
       <div class="pick" id="mpick"></div>
       <div class="mlist" id="mlist"></div>
     </div>
   </section>
-
   <section class="band" id="wall-sec">
     <div class="wrap">
-      <div class="head">
-        <h2>The candidates</h2>
-        <p id="count"></p>
-      </div>
+      <div class="head"><h2 data-i="cands"></h2><p id="count"></p></div>
       <div class="tools" id="tools"></div>
-      <div class="wall" id="wall"><p class="loading">Loading the wall…</p></div>
-      <div class="vfoot"><a class="btn red" href="#run" id="findRun">Run for R5 yourself</a></div>
+      <div class="wall" id="wall"><p class="loading" data-i="loading"></p></div>
+      <div class="vfoot"><a class="btn red" href="#run" id="findRun" data-i="runYourself"></a></div>
     </div>
   </section>
   </div>
 
-
   <div class="view" id="v-run" hidden><section class="band" id="run">
     <div class="wrap">
-      <div class="head"><h2 id="runTitle">Run for R5</h2><p>Fill this in, watch your poster build, then put it on the wall.</p></div>
+      <div class="head"><h2 id="runTitle"></h2><p data-i="runSub"></p></div>
       <div class="build">
         <form id="f" autocomplete="off">
-          <p class="mine" id="mineNote" hidden>This is your candidacy. Change anything and tap Save changes.</p>
-          <label>In-game name<input type="text" id="i-name" maxlength="30" placeholder="e.g. Blairxx"></label>
-          <label>Your one-line pitch <small>Max 80 characters. What would you say on a poster?</small><input type="text" id="i-tag" maxlength="80" placeholder="e.g. Online every day, leading every event"><span class="cnt" id="c-tag"></span></label>
-          <label>Profile picture<span class="file"><input type="file" id="i-photo" accept="image/*"></span><span id="perr" role="status"></span></label>
-          <label>Your CP <small>Combat power, e.g. 45m</small><input type="text" id="i-cp" maxlength="20" placeholder="e.g. 45m"></label>
-          <label>When are you online? <small>Time zone and roughly how many hours a day</small><input type="text" id="i-online" maxlength="60" placeholder="e.g. UK time, 4 to 5 hours a day, every reset"></label>
-          <label>Why should you be R5? <small>Max 600 characters</small><textarea id="i-why" maxlength="600" placeholder="What you have done for MVK, what you are good at, why people can count on you"></textarea><span class="cnt" id="c-why"></span></label>
-          <div class="pr"><label style="margin:0">Three promises <small>Things you will actually do in your first week</small></label>
-            <input type="text" id="i-p1" maxlength="120" aria-label="Promise 1" placeholder="1. e.g. Post the plan for Black Gold the day before">
-            <input type="text" id="i-p2" maxlength="120" aria-label="Promise 2" placeholder="2.">
-            <input type="text" id="i-p3" maxlength="120" aria-label="Promise 3" placeholder="3.">
+          <p class="mine" id="mineNote" data-i="mineNote" hidden></p>
+          <label><span data-i="lName"></span><input type="text" id="i-name" maxlength="30" placeholder="Blairxx"></label>
+          <label><span data-i="lTag"></span><small data-i="sTag"></small><input type="text" id="i-tag" maxlength="80" data-ip="phTag"><span class="cnt" id="c-tag"></span></label>
+          <label><span data-i="lPhoto"></span><span class="file"><input type="file" id="i-photo" accept="image/*"></span><span id="perr" role="status"></span></label>
+          <label><span data-i="lCp"></span><small data-i="sCp"></small><input type="text" id="i-cp" maxlength="20" placeholder="45m"></label>
+          <label><span data-i="lOnline"></span><small data-i="sOnline"></small><input type="text" id="i-online" maxlength="60" data-ip="phOnline"></label>
+          <label><span data-i="lWhy"></span><small data-i="sWhy"></small><textarea id="i-why" maxlength="600" data-ip="phWhy"></textarea><span class="cnt" id="c-why"></span></label>
+          <div class="pr"><label style="margin:0"><span data-i="lProm"></span><small data-i="sProm"></small></label>
+            <input type="text" id="i-p1" maxlength="120" aria-label="1" data-ip="phP1">
+            <input type="text" id="i-p2" maxlength="120" aria-label="2" placeholder="2.">
+            <input type="text" id="i-p3" maxlength="120" aria-label="3" placeholder="3.">
           </div>
-          <label>Events you will lead or organise<input type="text" id="i-events" maxlength="140" placeholder="e.g. Black Gold, Frankie, Capital Clash"></label>
-          <div class="pr"><label style="margin:0">Your focus <small>Pick up to 3. Members use these to find their match.</small></label><div class="pick" id="fpick"></div></div>
-          <div class="pr"><label style="margin:0">Screenshots (optional) <small>Show off your CP, hero lineup, event rankings, alliance contribution. Up to 6, add a few words to each.</small></label>
-            <span class="file"><input type="file" id="i-shots" accept="image/*" multiple aria-label="Add screenshots"></span>
+          <label><span data-i="lEvents"></span><input type="text" id="i-events" maxlength="140" placeholder="Black Gold, Frankie, Capital Clash"></label>
+          <div class="pr"><label style="margin:0"><span data-i="lFocus"></span><small data-i="sFocus"></small></label><div class="pick" id="fpick"></div></div>
+          <div class="pr"><label style="margin:0"><span data-i="lShots"></span><small data-i="sShots"></small></label>
+            <span class="file"><input type="file" id="i-shots" accept="image/*" multiple data-ia="lShots"></span>
             <div class="shotlist" id="shotlist"></div>
           </div>
-          <label>Campaign video (optional) <small>Pick one from your camera roll, up to 50MB</small><span class="file"><input type="file" id="i-vfile" accept="video/*"></span></label>
+          <label><span data-i="lVideo"></span><small data-i="sVideo"></small><span class="file"><input type="file" id="i-vfile" accept="video/*"></span></label>
           <video id="vprev" class="vprev" controls playsinline hidden></video>
-          <button type="button" class="btn ghost" id="vrm" hidden style="justify-self:start">Remove video</button>
-          <label>Or a video link <small>TikTok, YouTube or Discord</small><input type="url" id="i-video" maxlength="300" placeholder="https://"></label>
+          <button type="button" class="btn ghost" id="vrm" data-i="rmVideo" hidden style="justify-self:start"></button>
+          <label><span data-i="lVlink"></span><small>TikTok, YouTube, Discord</small><input type="url" id="i-video" maxlength="300" placeholder="https://"></label>
           <div class="copyrow">
-            <button type="submit" class="btn red" id="save">Put me on the wall</button>
-            <button type="button" class="btn danger" id="withdraw" hidden>Withdraw</button>
+            <button type="submit" class="btn red" id="save"></button>
+            <button type="button" class="btn danger" id="withdraw" data-i="withdraw" hidden></button>
             <span id="status" role="status"></span>
           </div>
           <div class="send">
-            <strong>Good to know</strong>
-            <ol>
-              <li>Only you can edit or withdraw your candidacy.</li>
-              <li>Edit it from the same phone and browser you made it on.</li>
-              <li>Changed phone? Ask Blairxx to clear your old one, then post again.</li>
-            </ol>
+            <strong data-i="gkT"></strong>
+            <ol><li data-i="gk1"></li><li data-i="gk2"></li><li data-i="gk3"></li></ol>
           </div>
         </form>
         <div class="preview">
           <div class="meter" id="meter"></div>
           <div id="pv" style="position:relative;max-width:340px"></div>
-          <p class="note">Live preview of your poster</p>
+          <p class="note" data-i="pvNote"></p>
         </div>
       </div>
-      <div class="vfoot"><a class="btn ghost" href="#find">See who else is running</a></div>
+      <div class="vfoot"><a class="btn ghost" href="#find" data-i="seeOthers"></a></div>
     </div>
   </section></div>
 
   <section class="band" style="padding-top:0">
     <div class="wrap cols">
-      <div class="card">
-        <h3>What MVK wants from an R5</h3>
-        <ul>
-          <li>Active every day and easy to reach</li>
-          <li>Takes charge of events and shares the plan early</li>
-          <li>Keeps members in the loop on big decisions</li>
-          <li>Works with the R4s and keeps things fair and friendly</li>
-        </ul>
-      </div>
-      <div class="card">
-        <h3>How the vote works</h3>
-        <ul>
-          <li>Anyone in MVK can put themselves forward on this page</li>
-          <li>Tap Find your R5 to read the pitches and see who matches you</li>
-          <li>Voting happens in the game, one vote per member</li>
-          <li>Whoever wins the vote becomes R5</li>
-        </ul>
-      </div>
+      <div class="card"><h3 data-i="wantT"></h3><ul><li data-i="w1"></li><li data-i="w2"></li><li data-i="w3"></li><li data-i="w4"></li></ul></div>
+      <div class="card"><h3 data-i="howT"></h3><ul><li data-i="v1"></li><li data-i="v2"></li><li data-i="v3"></li><li data-i="v4"></li></ul></div>
     </div>
   </section>
 </main>
 <footer>made by blairxx</footer>
 
-<dialog id="sheet" aria-label="Candidate pitch"><div class="sheet" id="sheetBody"></div></dialog>
+<dialog id="sheet"><div class="sheet" id="sheetBody"></div></dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.min.js"></script>
 <script>
@@ -329,14 +318,17 @@ const CONFIG={
   url:'https://ctvscocijmusuhdzjhno.supabase.co',
   key:'sb_publishable_D-_hg8Z9LBcdmhhwTbf-Dg_5qHpmV-s',
   phase:0,
-  closes:'',
-  closesLabel:'Sign-ups close in'
+  closes:''
 };
-const PHASES=['Sign-ups open','Campaigning','Voting in game','New R5 announced'];
-const TAGS=[['events','Events and war'],['rallies','Leading rallies'],['defence','Defence and walls'],['strategy','Strategy and planning'],['active','Always online'],['comms','Clear communication'],['recruit','Recruiting'],['newbies','Helping new players'],['growth','Growth tips'],['teamwork','Working with R4s'],['fair','Fair and calm'],['rules','Clear alliance rules'],['diplomacy','Diplomacy with other alliances'],['social','Fun and social']];
-const TL=Object.fromEntries(TAGS);
+const EN={"lang": "Language", "kick": "MVK alliance", "h1": "Who should lead {MVK}?", "intro": "We are picking a new R5 and anyone in the alliance can run. Put yourself forward, or find the candidate who matches what you want, then cast your vote in the game.", "ph0": "Sign-ups open", "ph1": "Campaigning", "ph2": "Voting in game", "ph3": "New R5 announced", "step": "Step {n}", "now": "now", "run": "Run for R5", "find": "Find your R5", "myCand": "My candidacy", "runText": "Make your campaign poster, share your pitch, screenshots and video, and put yourself on the wall.", "runGo": "Start my campaign", "yourCamp": "Your campaign", "runText2": "You are on the wall. Update your pitch, pictures or video any time.", "editMine": "Edit my candidacy", "findText": "Tell us what matters to you, see who matches, and read every candidate's pitch.", "findGo": "Meet the candidates", "statN": "{n} people are running", "stat1": "1 person is running", "stat0": "No one is running yet", "matters": "What matters to you?", "mattersSub": "Tap a few and see who matches", "mNone": "Your matches show here once candidates sign up.", "mPick": "Pick at least one thing above to see your matches.", "mOn": "Matches on {x}", "mNo": "No shared focus", "cands": "The candidates", "count": "{n} running, in sign-up order", "everyone": "Everyone", "shortlist": "My shortlist ({n})", "emptyT": "No one has thrown their hat in yet", "emptyP": "Sign-ups are open. Be the first name on the wall.", "slEmptyT": "Your shortlist is empty", "slEmptyP": "Open a candidate's pitch and tap the star to add them here.", "loading": "Loading the wall…", "loadErr": "Could not load the wall. Check your signal and refresh.", "runYourself": "Run for R5 yourself", "seeOthers": "See who else is running", "yourName": "Your name", "yourPitch": "Your one-line pitch goes here", "online": "Online", "readPitch": "Read their pitch", "you": "You", "runSub": "Fill this in, watch your poster build, then put it on the wall.", "yourCand": "Your candidacy", "mineNote": "This is your candidacy. Change anything and tap Save changes.", "lName": "In-game name", "lTag": "Your one-line pitch", "sTag": "Max 80 characters. What would you say on a poster?", "phTag": "e.g. Online every day, leading every event", "lPhoto": "Profile picture", "photoErr": "Could not read that picture. Try a screenshot or a JPG instead.", "lCp": "Your CP", "sCp": "Combat power, e.g. 45m", "lOnline": "When are you online?", "sOnline": "Time zone and roughly how many hours a day", "phOnline": "e.g. UK time, 4 to 5 hours a day", "lWhy": "Why should you be R5?", "sWhy": "Max 600 characters", "phWhy": "What you have done for MVK, what you are good at, why people can count on you", "lProm": "Three promises", "sProm": "Things you will actually do in your first week", "phP1": "1. e.g. Post the plan for Black Gold the day before", "lEvents": "Events you will lead or organise", "lFocus": "Your focus", "sFocus": "Pick up to 3. Members use these to find their match.", "lShots": "Screenshots (optional)", "sShots": "Show off your CP, hero lineup, event rankings or alliance contribution. Up to 6, add a few words to each.", "phCap": "What is this? e.g. My CP", "lVideo": "Campaign video (optional)", "sVideo": "Pick one from your camera roll, up to 50MB", "rmVideo": "Remove video", "lVlink": "Or a video link", "saveNew": "Put me on the wall", "saveEdit": "Save changes", "withdraw": "Withdraw", "withdraw2": "Tap again to withdraw", "gkT": "Good to know", "gk1": "Only you can edit or withdraw your candidacy.", "gk2": "Edit it from the same phone and browser you made it on.", "gk3": "Changed phone? Ask Blairxx to clear your old one, then post again.", "pvNote": "Live preview of your poster", "power": "Poster power", "t0": "Rookie", "t1": "Contender", "t2": "Frontrunner", "t3": "Campaign ready", "h_name": "Start with your in-game name", "h_tag": "Add a one-line pitch", "h_photo": "Add a profile picture", "h_why": "Say a bit more about why you", "h_prom": "Fill in all three promises", "h_focus": "Pick your focus", "h_online": "Say when you are online", "h_cp": "Add your CP", "h_events": "Name the events you will lead", "h_done": "Looking strong. Put it on the wall!", "s_conn": "Could not connect. Check your signal and refresh.", "s_min": "Add at least your name and one-line pitch.", "s_setup": "Setting you up…", "s_photo": "Uploading your picture…", "s_shot": "Uploading screenshot {i} of {n}…", "s_video": "Uploading your video… this can take a minute", "s_saving": "Saving…", "s_new": "You are on the wall! Good luck.", "s_saved": "Saved.", "s_off": "Sign-ups are not switched on yet. Tell Blairxx.", "s_big": "A file was too big. Videos must be under 50MB.", "s_err": "Something went wrong saving. Try again in a moment.", "s_vbig": "That video is over 50MB. Trim it or use a link instead.", "s_wd": "You have withdrawn. Your poster is off the wall.", "s_wdErr": "Could not withdraw. Try again in a moment.", "wantT": "What MVK wants from an R5", "w1": "Active every day and easy to reach", "w2": "Takes charge of events and shares the plan early", "w3": "Keeps members in the loop on big decisions", "w4": "Works with the R4s and keeps things fair and friendly", "howT": "How the vote works", "v1": "Anyone in MVK can put themselves forward on this page", "v2": "Tap Find your R5 to read the pitches and see who matches you", "v3": "Voting happens in the game, one vote per member", "v4": "Whoever wins the vote becomes R5", "x_why": "Why me", "x_prom": "My promises", "x_events": "Events I will lead", "x_shots": "Screenshots", "x_video": "Campaign video", "slAdd": "☆ Add to my shortlist", "slOn": "★ On my shortlist", "watch": "Watch their video", "translate": "Translate this pitch", "cdIn": "Sign-ups close in", "cdClosed": "Sign-ups closed", "tg_events": "Events and war", "tg_rallies": "Leading rallies", "tg_defence": "Defence and walls", "tg_strategy": "Strategy and planning", "tg_active": "Always online", "tg_comms": "Clear communication", "tg_recruit": "Recruiting", "tg_newbies": "Helping new players", "tg_growth": "Growth tips", "tg_teamwork": "Working with R4s", "tg_fair": "Fair and calm", "tg_rules": "Clear alliance rules", "tg_diplomacy": "Diplomacy with other alliances", "tg_social": "Fun and social"};
+const LANGS=[['en','English'],['ar','العربية'],['de','Deutsch'],['es','Español'],['fr','Français'],['hu','Magyar'],['id','Bahasa Indonesia'],['it','Italiano'],['ja','日本語'],['ko','한국어'],['nl','Nederlands'],['pl','Polski'],['pt','Português'],['ru','Русский'],['sw','Kiswahili'],['th','ไทย'],['tr','Türkçe'],['vi','Tiếng Việt'],['zh','中文']];
+const TAGK=['events','rallies','defence','strategy','active','comms','recruit','newbies','growth','teamwork','fair','rules','diplomacy','social'];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let L=EN,lang='en';
+const t=(k,v)=>{let s=(L&&L[k])||EN[k]||k;if(v)for(const x in v)s=s.split('{'+x+'}').join(v[x]);return s};
+const TL=k=>t('tg_'+k);
 const okUrl=u=>/^https:\/\/[^\s"'<>]+$/i.test(String(u||''))?String(u):'';
 const okPath=p=>/^[0-9a-f-]{36}\/[A-Za-z0-9._-]+$/.test(String(p||''))?String(p):'';
 const pub=p=>okPath(p)?`${CONFIG.url}/storage/v1/object/public/media/${p}`:'';
@@ -345,28 +337,48 @@ const tone=n=>{let h=0;for(const ch of String(n))h=(h*31+ch.charCodeAt(0))>>>0;r
 const ini=n=>String(n||'?').trim().split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase()||'?';
 const safeImg=u=>/^data:image\/[a-z]+;base64,/.test(u||'')||/^blob:/.test(u||'')||String(u||'').startsWith(CONFIG.url+'/storage/')?u:'';
 const photo=c=>{const src=safeImg(c.photoUrl);return src?`<img src="${esc(src)}" alt="">`:`<span class="ini" style="background:${tone(c.name)}">${esc(ini(c.name))}</span>`};
-const focus=c=>(Array.isArray(c.focus)?c.focus:[]).filter(k=>TL[k]);
-const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const focus=c=>(Array.isArray(c.focus)?c.focus:[]).filter(k=>TAGK.includes(k));
 
 const sb=window.supabase?window.supabase.createClient(CONFIG.url,CONFIG.key):null;
-let C=[],me=null,mine=null,shortlist=new Set(store.get('mvk-r5-shortlist',[])),onlyShort=false;
+let C=[],me=null,mine=null,loaded=false,shortlist=new Set(store.get('mvk-r5-shortlist',[])),onlyShort=false;
 
-$('trail').innerHTML=PHASES.map((p,i)=>`<li class="${i===CONFIG.phase?'now':i<CONFIG.phase?'done':''}"><b>Step ${i+1}${i===CONFIG.phase?' · now':''}</b>${esc(p)}</li>`).join('');
+function applyI18n(){
+  document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+  for(const el of document.querySelectorAll('[data-i]'))el.textContent=t(el.dataset.i);
+  for(const el of document.querySelectorAll('[data-ip]'))el.placeholder=t(el.dataset.ip);
+  for(const el of document.querySelectorAll('[data-ia]'))el.setAttribute('aria-label',t(el.dataset.ia));
+  for(const el of document.querySelectorAll('[data-ih]'))el.innerHTML=esc(t(el.dataset.ih)).replace('{MVK}','<span>MVK</span>');
+  $('switch').setAttribute('aria-label',t('lang'));
+  $('trail').innerHTML=[0,1,2,3].map(i=>`<li class="${i===CONFIG.phase?'now':i<CONFIG.phase?'done':''}"><b>${esc(t('step',{n:i+1}))}${i===CONFIG.phase?' · '+esc(t('now')):''}</b>${esc(t('ph'+i))}</li>`).join('');
+  $('mpick').innerHTML=TAGK.map(k=>`<button type="button" data-w="${k}" aria-pressed="${wants.has(k)}">${esc(TL(k))}</button>`).join('');
+  $('fpick').innerHTML=TAGK.map(k=>`<button type="button" data-k="${k}" aria-pressed="${myFocus.has(k)}">${esc(TL(k))}</button>`).join('');
+  if(!loaded)$('wall').innerHTML=`<p class="loading">${esc(t('loading'))}</p>`;
+  setMode();renderWall();renderMatch();drawPv();drawShots();tick();
+}
+async function setLang(code){
+  if(!LANGS.some(l=>l[0]===code))code='en';
+  if(code==='en')L=EN;else{try{L=await fetch(`lang/${code}.json`).then(r=>{if(!r.ok)throw 0;return r.json()})}catch(e){L=EN;code='en'}}
+  lang=code;store.set('mvk-r5-lang',code);$('lang').value=code;applyI18n();
+}
+$('lang').innerHTML=LANGS.map(([c,n])=>`<option value="${c}">${esc(n)}</option>`).join('');
+$('lang').addEventListener('change',e=>setLang(e.target.value));
 
 const view=r=>({key:r.id,name:r.name,tagline:r.tagline,cp:r.cp,online:r.online,why:r.why,promises:r.promises||[],events:r.events,focus:r.focus||[],video:r.video_url,videoFile:pub(r.video_path),photoUrl:pub(r.photo_path),shots:(Array.isArray(r.shots)?r.shots:[]).map(x=>({url:pub(x&&x.path),caption:x&&x.caption})).filter(x=>x.url),row:r});
 
 function poster(c,i,live){
   const tag=live?'div':'button';const f=focus(c);
-  const star=!live&&shortlist.has(c.key)?'<span class="star" aria-label="On your shortlist">★</span>':'';
-  const you=!live&&me&&c.key===me?'<span class="you">You</span>':'';
-  return `<${tag} class="poster"${live?'':` type="button" data-i="${i}" style="animation-delay:${Math.min(i,12)*70}ms"`}><span class="pin"></span>${star}${you}<span class="ph">${photo(c)}</span><span class="nm">${esc(c.name||'Your name')}</span><span class="tg">${esc(c.tagline||'Your one-line pitch goes here')}</span>${c.cp?`<span class="meta"><span class="chip">${esc(c.cp)} CP</span></span>`:''}${c.online?`<span class="online"><b>Online</b>${esc(c.online)}</span>`:''}${f.length?`<span class="tags">${f.map(k=>`<span class="tagc">${esc(TL[k])}</span>`).join('')}</span>`:''}${live?'':'<span class="more">Read their pitch</span>'}</${tag}>`;
+  const star=!live&&shortlist.has(c.key)?'<span class="star" aria-hidden="true">★</span>':'';
+  const you=!live&&me&&c.key===me?`<span class="you">${esc(t('you'))}</span>`:'';
+  return `<${tag} class="poster"${live?'':` type="button" data-i-c="${i}" style="animation-delay:${Math.min(i,12)*70}ms"`}><span class="pin"></span>${star}${you}<span class="ph">${photo(c)}</span><span class="nm">${esc(c.name||t('yourName'))}</span><span class="tg">${esc(c.tagline||t('yourPitch'))}</span>${c.cp?`<span class="meta"><span class="chip">${esc(c.cp)} CP</span></span>`:''}${c.online?`<span class="online"><b>${esc(t('online'))}</b>${esc(c.online)}</span>`:''}${f.length?`<span class="tags">${f.map(k=>`<span class="tagc">${esc(TL(k))}</span>`).join('')}</span>`:''}${live?'':`<span class="more">${esc(t('readPitch'))}</span>`}</${tag}>`;
 }
 function renderWall(){
+  if(!loaded)return;
   const list=C.map((c,i)=>[c,i]).filter(([c])=>!onlyShort||shortlist.has(c.key));
-  $('count').textContent=C.length?`${C.length} running · listed in the order they signed up`:'';
-  $('tools').innerHTML=C.length?`<button class="tbtn" type="button" data-f="all" aria-pressed="${!onlyShort}">Everyone</button><button class="tbtn" type="button" data-f="short" aria-pressed="${onlyShort}">My shortlist (${[...shortlist].filter(k=>C.some(c=>c.key===k)).length})</button>`:'';
-  $('wall').innerHTML=!C.length?`<div class="empty"><h3>No one has thrown their hat in yet</h3><p>Sign-ups are open. Be the first name on the wall.</p><p style="margin-top:14px"><a class="btn red" href="#run">Run for R5</a></p></div>`
-    :list.length?list.map(([c,i])=>poster(c,i)).join(''):`<div class="empty"><h3>Your shortlist is empty</h3><p>Open a candidate's pitch and tap the star to add them here.</p></div>`;
+  $('count').textContent=C.length?t('count',{n:C.length}):'';
+  $('tools').innerHTML=C.length?`<button class="tbtn" type="button" data-f="all" aria-pressed="${!onlyShort}">${esc(t('everyone'))}</button><button class="tbtn" type="button" data-f="short" aria-pressed="${onlyShort}">${esc(t('shortlist',{n:[...shortlist].filter(k=>C.some(c=>c.key===k)).length}))}</button>`:'';
+  $('wall').innerHTML=!C.length?`<div class="empty"><h3>${esc(t('emptyT'))}</h3><p>${esc(t('emptyP'))}</p><p style="margin-top:14px"><a class="btn red" href="#run">${esc(t('run'))}</a></p></div>`
+    :list.length?list.map(([c,i])=>poster(c,i)).join(''):`<div class="empty"><h3>${esc(t('slEmptyT'))}</h3><p>${esc(t('slEmptyP'))}</p></div>`;
+  $('chStat').textContent=C.length>1?t('statN',{n:C.length}):C.length===1?t('stat1'):t('stat0');
 }
 $('tools').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;onlyShort=b.dataset.f==='short';renderWall()});
 
@@ -374,105 +386,107 @@ const dlg=$('sheet'),body=$('sheetBody');
 function open(i){
   const c=C[i];if(!c)return;
   const pr=(c.promises||[]).filter(Boolean),v=okUrl(c.video),f=focus(c),on=shortlist.has(c.key);
-  body.innerHTML=`<button class="x" type="button" aria-label="Close">×</button>
+  const txt=[c.tagline,c.online,c.why,...pr.map((p,n)=>(n+1)+'. '+p),c.events].filter(Boolean).join('\n\n');
+  const trUrl=`https://translate.google.com/?sl=auto&tl=${lang==='zh'?'zh-CN':lang}&op=translate&text=${encodeURIComponent(txt.slice(0,1800))}`;
+  body.innerHTML=`<button class="x" type="button" aria-label="×">×</button>
   <div class="sh"><span class="ph">${photo(c)}</span><div><h3>${esc(c.name)}</h3><p>${esc(c.tagline)}</p></div></div>
-  ${f.length?`<div class="tags">${f.map(k=>`<span class="tagc">${esc(TL[k])}</span>`).join('')}</div>`:''}
-  ${c.videoFile?`<h4>Campaign video</h4><video src="${esc(c.videoFile)}" controls playsinline preload="metadata"></video>`:''}
+  ${f.length?`<div class="tags">${f.map(k=>`<span class="tagc">${esc(TL(k))}</span>`).join('')}</div>`:''}
+  <a class="btn ghost tr" href="${esc(trUrl)}" target="_blank" rel="noopener" style="background:#2f1a0a">${esc(t('translate'))}</a>
+  ${c.videoFile?`<h4>${esc(t('x_video'))}</h4><video src="${esc(c.videoFile)}" controls playsinline preload="metadata"></video>`:''}
   ${c.cp?`<h4>CP</h4><p>${esc(c.cp)}</p>`:''}
-  ${c.online?`<h4>Online</h4><p>${esc(c.online)}</p>`:''}
-  ${c.why?`<h4>Why me</h4><p>${esc(c.why)}</p>`:''}
-  ${pr.length?`<h4>My promises</h4><ol>${pr.map(p=>`<li>${esc(p)}</li>`).join('')}</ol>`:''}
-  ${c.events?`<h4>Events I will lead</h4><p>${esc(c.events)}</p>`:''}
-  ${c.shots.length?`<h4>Screenshots</h4><div class="gal">${c.shots.map(x=>`<figure><a href="${esc(x.url)}" target="_blank" rel="noopener"><img src="${esc(x.url)}" alt="${esc(x.caption||'Screenshot')}" loading="lazy"></a>${x.caption?`<figcaption>${esc(x.caption)}</figcaption>`:''}</figure>`).join('')}</div>`:''}
-  <div class="acts" style="margin-top:18px"><button class="sbtn" type="button" id="sl" aria-pressed="${on}">${on?'★ On my shortlist':'☆ Add to my shortlist'}</button>${v?`<a class="btn red" href="${esc(v)}" target="_blank" rel="noopener">Watch their video</a>`:''}${me&&c.key===me?`<a class="btn ghost" href="#run" id="editMine">Edit my candidacy</a>`:''}</div>`;
+  ${c.online?`<h4>${esc(t('online'))}</h4><p>${esc(c.online)}</p>`:''}
+  ${c.why?`<h4>${esc(t('x_why'))}</h4><p>${esc(c.why)}</p>`:''}
+  ${pr.length?`<h4>${esc(t('x_prom'))}</h4><ol>${pr.map(p=>`<li>${esc(p)}</li>`).join('')}</ol>`:''}
+  ${c.events?`<h4>${esc(t('x_events'))}</h4><p>${esc(c.events)}</p>`:''}
+  ${c.shots.length?`<h4>${esc(t('x_shots'))}</h4><div class="gal">${c.shots.map(x=>`<figure><a href="${esc(x.url)}" target="_blank" rel="noopener"><img src="${esc(x.url)}" alt="${esc(x.caption||'')}" loading="lazy"></a>${x.caption?`<figcaption>${esc(x.caption)}</figcaption>`:''}</figure>`).join('')}</div>`:''}
+  <div class="acts" style="margin-top:18px"><button class="sbtn" type="button" id="sl" aria-pressed="${on}">${esc(on?t('slOn'):t('slAdd'))}</button>${v?`<a class="btn red" href="${esc(v)}" target="_blank" rel="noopener">${esc(t('watch'))}</a>`:''}${me&&c.key===me?`<a class="btn ghost" href="#run" id="editMine">${esc(t('editMine'))}</a>`:''}</div>`;
   body.querySelector('.x').addEventListener('click',()=>dlg.close());
   const em=$('editMine');if(em)em.addEventListener('click',()=>dlg.close());
-  $('sl').addEventListener('click',e=>{const b=e.currentTarget;if(shortlist.has(c.key))shortlist.delete(c.key);else shortlist.add(c.key);store.set('mvk-r5-shortlist',[...shortlist]);const n=shortlist.has(c.key);b.setAttribute('aria-pressed',n);b.textContent=n?'★ On my shortlist':'☆ Add to my shortlist';renderWall();renderMatch()});
+  $('sl').addEventListener('click',e=>{const b=e.currentTarget;if(shortlist.has(c.key))shortlist.delete(c.key);else shortlist.add(c.key);store.set('mvk-r5-shortlist',[...shortlist]);const n=shortlist.has(c.key);b.setAttribute('aria-pressed',n);b.textContent=n?t('slOn'):t('slAdd');renderWall();renderMatch()});
   if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');
 }
-document.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b&&!dlg.contains(b))open(+b.dataset.i)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-i-c]');if(b&&!dlg.contains(b))open(+b.dataset.iC)});
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 
-let wants=new Set(store.get('mvk-r5-wants',[]));
-$('mpick').innerHTML=TAGS.map(([k,l])=>`<button type="button" data-w="${k}" aria-pressed="${wants.has(k)}">${esc(l)}</button>`).join('');
+let wants=new Set(store.get('mvk-r5-wants',[]).filter(k=>TAGK.includes(k)));
 $('mpick').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b)return;const k=b.dataset.w;wants.has(k)?wants.delete(k):wants.add(k);b.setAttribute('aria-pressed',wants.has(k));store.set('mvk-r5-wants',[...wants]);renderMatch()});
 function renderMatch(){
   const el=$('mlist');
-  if(!C.length){el.innerHTML=`<p style="color:var(--mist)">Your matches show here once candidates sign up. Your picks are saved on this device.</p>`;return}
-  if(!wants.size){el.innerHTML=`<p style="color:var(--mist)">Pick at least one thing above to see your matches.</p>`;return}
+  if(!C.length){el.innerHTML=`<p style="color:var(--mist)">${esc(t('mNone'))}</p>`;return}
+  if(!wants.size){el.innerHTML=`<p style="color:var(--mist)">${esc(t('mPick'))}</p>`;return}
   const rows=C.map((c,i)=>{const hit=focus(c).filter(k=>wants.has(k));return{c,i,m:Math.round(hit.length/wants.size*100),hit}}).sort((a,b)=>b.m-a.m);
-  el.innerHTML=rows.map((r,n)=>`<button type="button" class="mrow${n===0&&r.m>0?' top':''}" data-i="${r.i}"><span class="ph">${photo(r.c)}</span><span><strong>${esc(r.c.name)}${shortlist.has(r.c.key)?' ★':''}</strong><small>${r.hit.length?'Matches on '+esc(r.hit.map(k=>TL[k]).join(', ')):'No shared focus'}</small></span><span class="mp">${r.m}%</span></button>`).join('');
+  el.innerHTML=rows.map((r,n)=>`<button type="button" class="mrow${n===0&&r.m>0?' top':''}" data-i-c="${r.i}"><span class="ph">${photo(r.c)}</span><span><strong>${esc(r.c.name)}${shortlist.has(r.c.key)?' ★':''}</strong><small>${r.hit.length?esc(t('mOn',{x:r.hit.map(TL).join(', ')})):esc(t('mNo'))}</small></span><span class="mp">${r.m}%</span></button>`).join('');
 }
 
 const end=Date.parse(CONFIG.closes||'');
-function tick(){const el=$('countdown');if(!end){el.hidden=true;return}const ms=end-Date.now();el.hidden=false;if(ms<=0){el.innerHTML='Sign-ups <b>closed</b>';return}const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);el.innerHTML=`${esc(CONFIG.closesLabel)} <b>${d?d+'d ':''}${h}h ${m}m</b>`}
-tick();setInterval(tick,30000);
+function tick(){const el=$('countdown');if(!end){el.hidden=true;return}const ms=end-Date.now();el.hidden=false;if(ms<=0){el.textContent=t('cdClosed');return}const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);el.innerHTML=`${esc(t('cdIn'))} <b>${d?d+'d ':''}${h}h ${m}m</b>`}
+setInterval(tick,30000);
 
 /* ---------- form ---------- */
 let photoBlob=null,photoPrev='',shots=[],videoFile=null,videoPrev='',removeVideo=false,myFocus=new Set();
 function readImg(file,max){return new Promise((res,rej)=>{const url=URL.createObjectURL(file);const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight));const cv=document.createElement('canvas');cv.width=Math.max(1,Math.round(im.naturalWidth*k));cv.height=Math.max(1,Math.round(im.naturalHeight*k));cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);URL.revokeObjectURL(url);cv.toBlob(b=>b?res({blob:b,url:URL.createObjectURL(b)}):rej(new Error('encode')),'image/jpeg',.85)};im.onerror=()=>{URL.revokeObjectURL(url);rej(new Error('decode'))};im.src=url})}
-$('fpick').innerHTML=TAGS.map(([k,l])=>`<button type="button" data-k="${k}" aria-pressed="false">${esc(l)}</button>`).join('');
 const syncFocus=()=>{for(const b of $('fpick').querySelectorAll('[data-k]'))b.setAttribute('aria-pressed',myFocus.has(b.dataset.k))};
 $('fpick').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k;if(myFocus.has(k))myFocus.delete(k);else{if(myFocus.size>=3)return;myFocus.add(k)}syncFocus();drawPv();saveDraft()});
 const draft=()=>({name:$('i-name').value.trim(),tagline:$('i-tag').value.trim(),cp:$('i-cp').value.trim(),online:$('i-online').value.trim(),why:$('i-why').value.trim(),promises:[$('i-p1').value.trim(),$('i-p2').value.trim(),$('i-p3').value.trim()],events:$('i-events').value.trim(),video:$('i-video').value.trim(),photoUrl:photoPrev||(mine?pub(mine.photo_path):''),focus:[...myFocus]});
 function power(d){let p=0;if(d.name)p+=10;if(d.tagline)p+=15;if(d.cp)p+=8;if(d.online)p+=10;p+=Math.round(Math.min(d.why.length,200)/200*20);p+=d.promises.filter(Boolean).length*5;if(d.events)p+=5;if(d.focus.length)p+=7;if(d.photoUrl)p+=10;return Math.min(p,100)}
-const tier=p=>p>=100?'Campaign ready':p>=75?'Frontrunner':p>=40?'Contender':'Rookie';
-const hint=d=>!d.name?'Start with your in-game name':!d.tagline?'Add a one-line pitch':!d.photoUrl?'Add a profile picture':d.why.length<200?'Say a bit more about why you':d.promises.filter(Boolean).length<3?'Fill in all three promises':!d.focus.length?'Pick your focus':!d.online?'Say when you are online':!d.cp?'Add your CP':!d.events?'Name the events you will lead':'Looking strong. Put it on the wall!';
-function drawPv(){const d=draft(),p=power(d);$('pv').innerHTML=poster(d,0,true)+(p>=100?'<span class="ready" aria-hidden="true">READY!</span>':'');$('meter').innerHTML=`<div class="mh"><b>Poster power · ${tier(p)}</b><span>${p}%</span></div><div class="mt"><i style="width:${p}%"></i></div><small>${esc(hint(d))}</small>`;$('c-tag').textContent=`${$('i-tag').value.length}/80`;$('c-why').textContent=`${$('i-why').value.length}/600`}
-function drawShots(){$('shotlist').innerHTML=shots.map((s,i)=>`<div class="shotrow"><img src="${esc(s.url)}" alt=""><input type="text" maxlength="60" data-cap="${i}" value="${esc(s.caption||'')}" placeholder="What is this? e.g. My CP" aria-label="Caption for screenshot ${i+1}"><button type="button" class="rm" data-rm="${i}" aria-label="Remove screenshot ${i+1}">×</button></div>`).join('')}
+const tier=p=>t(p>=100?'t3':p>=75?'t2':p>=40?'t1':'t0');
+const hint=d=>t(!d.name?'h_name':!d.tagline?'h_tag':!d.photoUrl?'h_photo':d.why.length<200?'h_why':d.promises.filter(Boolean).length<3?'h_prom':!d.focus.length?'h_focus':!d.online?'h_online':!d.cp?'h_cp':!d.events?'h_events':'h_done');
+function drawPv(){const d=draft(),p=power(d);$('pv').innerHTML=poster(d,0,true)+(p>=100?'<span class="ready" aria-hidden="true">READY!</span>':'');$('meter').innerHTML=`<div class="mh"><b>${esc(t('power'))} · ${esc(tier(p))}</b><span>${p}%</span></div><div class="mt"><i style="width:${p}%"></i></div><small>${esc(hint(d))}</small>`;$('c-tag').textContent=`${$('i-tag').value.length}/80`;$('c-why').textContent=`${$('i-why').value.length}/600`}
+function drawShots(){$('shotlist').innerHTML=shots.map((s,i)=>`<div class="shotrow"><img src="${esc(s.url)}" alt=""><input type="text" maxlength="60" data-cap="${i}" value="${esc(s.caption||'')}" placeholder="${esc(t('phCap'))}" aria-label="${i+1}"><button type="button" class="rm" data-rm="${i}" aria-label="×">×</button></div>`).join('')}
 $('shotlist').addEventListener('input',e=>{const i=e.target.dataset.cap;if(i!=null)shots[+i].caption=e.target.value});
 $('shotlist').addEventListener('click',e=>{const i=e.target.dataset.rm;if(i!=null){shots.splice(+i,1);drawShots()}});
 function drawVideo(){const v=$('vprev');const src=videoPrev||(!removeVideo&&mine&&pub(mine.video_path))||'';if(src){v.src=src;v.hidden=false;$('vrm').hidden=false}else{v.removeAttribute('src');v.hidden=true;$('vrm').hidden=true}}
 function saveDraft(){if(mine)return;const o={};for(const el of $('f').querySelectorAll('input[type=text],input[type=url],textarea'))if(el.id)o[el.id]=el.value;o.focus=[...myFocus];store.set('mvk-r5-draft',o)}
 $('f').addEventListener('input',e=>{if(e.target.dataset.cap!=null)return;drawPv();saveDraft()});
-$('i-photo').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];$('perr').textContent='';if(!f)return;try{const r=await readImg(f,800);photoBlob=r.blob;photoPrev=r.url;drawPv()}catch(err){$('perr').textContent='Could not read that picture. Try a screenshot or a JPG instead.'}});
+$('i-photo').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];$('perr').textContent='';if(!f)return;try{const r=await readImg(f,800);photoBlob=r.blob;photoPrev=r.url;drawPv()}catch(err){$('perr').textContent=t('photoErr')}});
 $('i-shots').addEventListener('change',async e=>{const fs=[...(e.target.files||[])];for(const f of fs){if(shots.length>=6)break;try{const r=await readImg(f,1400);shots.push({blob:r.blob,url:r.url,caption:''})}catch(err){}}e.target.value='';drawShots()});
-$('i-vfile').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];const st=$('status');if(!f)return;if(f.size>50*1024*1024){st.style.color='#ff8a6a';st.textContent='That video is over 50MB. Trim it or use a link instead.';e.target.value='';return}if(videoPrev)URL.revokeObjectURL(videoPrev);videoFile=f;videoPrev=URL.createObjectURL(f);removeVideo=false;drawVideo()});
+$('i-vfile').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(!f)return;if(f.size>50*1024*1024){status(t('s_vbig'),true);e.target.value='';return}if(videoPrev)URL.revokeObjectURL(videoPrev);videoFile=f;videoPrev=URL.createObjectURL(f);removeVideo=false;drawVideo()});
 $('vrm').addEventListener('click',()=>{if(videoPrev)URL.revokeObjectURL(videoPrev);videoFile=null;videoPrev='';removeVideo=true;$('i-vfile').value='';drawVideo()});
 
 function fillFrom(r){
   $('i-name').value=r.name||'';$('i-tag').value=r.tagline||'';$('i-cp').value=r.cp||'';$('i-online').value=r.online||'';$('i-why').value=r.why||'';
   const p=r.promises||[];$('i-p1').value=p[0]||'';$('i-p2').value=p[1]||'';$('i-p3').value=p[2]||'';$('i-events').value=r.events||'';$('i-video').value=r.video_url||'';
-  myFocus=new Set((r.focus||[]).filter(k=>TL[k]).slice(0,3));syncFocus();
+  myFocus=new Set((r.focus||[]).filter(k=>TAGK.includes(k)).slice(0,3));syncFocus();
   shots=(Array.isArray(r.shots)?r.shots:[]).filter(x=>okPath(x&&x.path)).map(x=>({path:x.path,url:pub(x.path),caption:x.caption||''}));drawShots();
   photoBlob=null;photoPrev='';videoFile=null;videoPrev='';removeVideo=false;drawVideo();
 }
 function setMode(){
-  const has=!!mine;$('mineNote').hidden=!has;$('withdraw').hidden=!has;$('save').textContent=has?'Save changes':'Put me on the wall';
-  $('runTitle').textContent=has?'Your candidacy':'Run for R5';$('swRun').textContent=has?'My candidacy':'Run for R5';$('chRunT').textContent=has?'Your campaign':'Run for R5';$('chRunP').textContent=has?'You are on the wall. Update your pitch, pictures or video any time.':'Make your campaign poster, share your pitch, screenshots and video, and put yourself on the wall.';$('chRunGo').textContent=has?'Edit my candidacy':'Start my campaign';$('findRun').hidden=has;
+  const has=!!mine;$('mineNote').hidden=!has;$('withdraw').hidden=!has;$('save').textContent=t(has?'saveEdit':'saveNew');
+  $('runTitle').textContent=t(has?'yourCand':'run');$('swRun').textContent=t(has?'myCand':'run');
+  $('chRunT').textContent=t(has?'yourCamp':'run');$('chRunP').textContent=t(has?'runText2':'runText');$('chRunGo').textContent=t(has?'editMine':'runGo');$('findRun').hidden=has;
 }
 
-const status=(t,bad)=>{const st=$('status');st.style.color=bad?'#ff8a6a':'var(--gold2)';st.textContent=t};
+const status=(s,bad)=>{const st=$('status');st.style.color=bad?'#ff8a6a':'var(--gold2)';st.textContent=s};
 const ext=f=>{const m=(f.name||'').match(/\.([A-Za-z0-9]{2,5})$/);return (m?m[1]:(f.type.split('/')[1]||'mp4')).toLowerCase().replace(/[^a-z0-9]/g,'')};
 async function upload(path,blob,type){const{error}=await sb.storage.from('media').upload(path,blob,{contentType:type,upsert:false});if(error)throw error;return path}
 
 $('f').addEventListener('submit',async e=>{
   e.preventDefault();
-  if(!sb){status('Could not connect. Check your signal and refresh.',true);return}
+  if(!sb){status(t('s_conn'),true);return}
   const d=draft();
-  if(!d.name||!d.tagline){status('Add at least your name and one-line pitch.',true);return}
+  if(!d.name||!d.tagline){status(t('s_min'),true);return}
   const btn=$('save');btn.disabled=true;
   try{
-    if(!me){status('Setting you up…');const{data,error}=await sb.auth.signInAnonymously();if(error)throw error;me=data.user.id}
+    if(!me){status(t('s_setup'));const{data,error}=await sb.auth.signInAnonymously();if(error)throw error;me=data.user.id}
     const ts=Date.now();const old=mine?[mine.photo_path,mine.video_path,...(mine.shots||[]).map(x=>x&&x.path)].filter(okPath):[];
     let photo_path=mine?mine.photo_path:null;
-    if(photoBlob){status('Uploading your picture…');photo_path=await upload(`${me}/photo-${ts}.jpg`,photoBlob,'image/jpeg')}
+    if(photoBlob){status(t('s_photo'));photo_path=await upload(`${me}/photo-${ts}.jpg`,photoBlob,'image/jpeg')}
     const outShots=[];
-    for(let i=0;i<shots.length;i++){const s=shots[i];if(s.path){outShots.push({path:s.path,caption:(s.caption||'').slice(0,60)});continue}status(`Uploading screenshot ${i+1} of ${shots.length}…`);const p=await upload(`${me}/shot-${ts}-${i}.jpg`,s.blob,'image/jpeg');s.path=p;outShots.push({path:p,caption:(s.caption||'').slice(0,60)})}
+    for(let i=0;i<shots.length;i++){const s=shots[i];if(s.path){outShots.push({path:s.path,caption:(s.caption||'').slice(0,60)});continue}status(t('s_shot',{i:i+1,n:shots.length}));const p=await upload(`${me}/shot-${ts}-${i}.jpg`,s.blob,'image/jpeg');s.path=p;outShots.push({path:p,caption:(s.caption||'').slice(0,60)})}
     let video_path=mine&&!removeVideo?mine.video_path:null;
-    if(videoFile){status('Uploading your video… this can take a minute');video_path=await upload(`${me}/video-${ts}.${ext(videoFile)}`,videoFile,videoFile.type||'video/mp4')}
+    if(videoFile){status(t('s_video'));video_path=await upload(`${me}/video-${ts}.${ext(videoFile)}`,videoFile,videoFile.type||'video/mp4')}
     const row={id:me,name:d.name,tagline:d.tagline,cp:d.cp||null,online:d.online||null,why:d.why||null,promises:d.promises.filter(Boolean).slice(0,3),events:d.events||null,focus:d.focus.slice(0,3),video_url:okUrl(d.video)||null,photo_path,video_path,shots:outShots,updated_at:new Date().toISOString()};
-    status('Saving…');
+    status(t('s_saving'));
     const{data,error}=await sb.from('candidates').upsert(row).select().single();if(error)throw error;
     const keep=new Set([photo_path,video_path,...outShots.map(x=>x.path)]);const gone=old.filter(p=>!keep.has(p));
     if(gone.length)sb.storage.from('media').remove(gone).catch(()=>{});
     const wasNew=!mine;mine=data;fillFrom(mine);setMode();store.set('mvk-r5-draft',null);
     await refresh();
-    status(wasNew?'You are on the wall! Good luck.':'Saved.');
+    status(t(wasNew?'s_new':'s_saved'));
     if(wasNew)setTimeout(()=>{location.hash='find'},900);
   }catch(err){
     const m=String(err&&err.message||err);
-    status(/anonymous/i.test(m)?'Sign-ups are not switched on yet. Tell Blairxx.':/size|large/i.test(m)?'A file was too big. Videos must be under 50MB.':'Something went wrong saving. Try again in a moment.',true);
+    status(t(/anonymous/i.test(m)?'s_off':/size|large/i.test(m)?'s_big':'s_err'),true);
     console.error(err);
   }finally{btn.disabled=false}
 });
@@ -480,40 +494,43 @@ $('f').addEventListener('submit',async e=>{
 let armed=false;
 $('withdraw').addEventListener('click',async()=>{
   const b=$('withdraw');
-  if(!armed){armed=true;b.textContent='Tap again to withdraw';setTimeout(()=>{armed=false;b.textContent='Withdraw'},4000);return}
+  if(!armed){armed=true;b.textContent=t('withdraw2');setTimeout(()=>{armed=false;b.textContent=t('withdraw')},4000);return}
   armed=false;b.disabled=true;
   try{
     const{error}=await sb.from('candidates').delete().eq('id',me);if(error)throw error;
     const{data:files}=await sb.storage.from('media').list(me,{limit:100});
     if(files&&files.length)await sb.storage.from('media').remove(files.map(f=>`${me}/${f.name}`));
-    mine=null;fillFrom({});$('i-photo').value='';$('i-vfile').value='';store.set('mvk-r5-draft',null);setMode();drawPv();status('You have withdrawn. Your poster is off the wall.');await refresh();
-  }catch(err){status('Could not withdraw. Try again in a moment.',true);console.error(err)}
-  finally{b.disabled=false;b.textContent='Withdraw'}
+    mine=null;fillFrom({});$('i-photo').value='';$('i-vfile').value='';store.set('mvk-r5-draft',null);setMode();drawPv();status(t('s_wd'));await refresh();
+  }catch(err){status(t('s_wdErr'),true);console.error(err)}
+  finally{b.disabled=false;b.textContent=t('withdraw')}
 });
 
 async function refresh(){
-  if(!sb){$('wall').innerHTML='<p class="loading">Could not load the wall. Check your signal and refresh.</p>';return}
+  if(!sb){loaded=true;$('wall').innerHTML=`<p class="loading">${esc(t('loadErr'))}</p>`;return}
   const{data,error}=await sb.from('candidates').select('*').order('created_at',{ascending:true});
-  if(error){$('wall').innerHTML='<p class="loading">Could not load the wall right now. Try refreshing.</p>';return}
-  C=data.map(view);renderWall();renderMatch();$('chStat').textContent=C.length?`${C.length} ${C.length===1?'person is':'people are'} running`:'No one is running yet';
+  if(error){$('wall').innerHTML=`<p class="loading">${esc(t('loadErr'))}</p>`;return}
+  loaded=true;C=data.map(view);renderWall();renderMatch();
 }
 
 function route(){
   const h=location.hash.slice(1);const v=h==='run'?'run':(h==='find'||h==='match')?'find':'home';
   for(const id of ['home','run','find'])$('v-'+id).hidden=id!==v;$('switch').hidden=v==='home';
-  for(const a of $('switch').querySelectorAll('[data-v]'))a.toggleAttribute('aria-current',a.dataset.v===v),a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
-  if(v!=='home'){const t=$('switch').getBoundingClientRect().top+scrollY;scrollTo({top:t,behavior:'auto'})}else if(scrollY>0&&route.ran)scrollTo({top:$('v-home').getBoundingClientRect().top+scrollY-20,behavior:'auto'});route.ran=true;
+  for(const a of $('switch').querySelectorAll('[data-v]'))a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
+  if(v!=='home'){const tp=$('switch').getBoundingClientRect().top+scrollY;scrollTo({top:tp,behavior:'auto'})}else if(scrollY>0&&route.ran)scrollTo({top:$('v-home').getBoundingClientRect().top+scrollY-20,behavior:'auto'});route.ran=true;
 }
 addEventListener('hashchange',route);route();
+
 (async()=>{
-  drawPv();renderMatch();setMode();
+  const saved=store.get('mvk-r5-lang',null);
+  const nav=(navigator.language||'en').slice(0,2).toLowerCase();
+  await setLang(saved||(LANGS.some(l=>l[0]===nav)?nav:'en'));
   if(!sb){refresh();return}
   try{const{data}=await sb.auth.getSession();me=data&&data.session&&data.session.user?data.session.user.id:null}catch(e){}
   await refresh();
   if(me){const r=C.find(c=>c.key===me);if(r){mine=r.row;fillFrom(mine);setMode()}}
-  if(!mine){const s=store.get('mvk-r5-draft',null);if(s){for(const k in s){const el=$(k);if(el&&typeof s[k]==='string')el.value=s[k]}myFocus=new Set((s.focus||[]).filter(k=>TL[k]).slice(0,3));syncFocus()}}
+  if(!mine){const s=store.get('mvk-r5-draft',null);if(s){for(const k in s){const el=$(k);if(el&&typeof s[k]==='string')el.value=s[k]}myFocus=new Set((s.focus||[]).filter(k=>TAGK.includes(k)).slice(0,3));syncFocus()}}
   drawPv();
-  let t=null;sb.channel('candidates-live').on('postgres_changes',{event:'*',schema:'public',table:'candidates'},()=>{clearTimeout(t);t=setTimeout(refresh,600)}).subscribe();
+  let tm=null;sb.channel('candidates-live').on('postgres_changes',{event:'*',schema:'public',table:'candidates'},()=>{clearTimeout(tm);tm=setTimeout(refresh,600)}).subscribe();
 })();
 }
 </script>
