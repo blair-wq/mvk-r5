@@ -157,6 +157,24 @@ dialog::backdrop{background:rgba(6,16,24,.78)}
 .btn[disabled]{opacity:.6;cursor:wait}
 .mine{background:rgba(255,201,40,.12);border:3px solid var(--gold);border-radius:16px;padding:12px 16px;font-weight:800}
 .loading{grid-column:1/-1;color:var(--mist);text-align:center;padding:30px}
+.switch{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:10px max(5vw,16px);background:linear-gradient(180deg,rgba(14,34,48,.97) 75%,rgba(14,34,48,0))}
+.switch a{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:999px;border:3px solid var(--woodedge);background:linear-gradient(180deg,var(--wood1),var(--wood2));color:var(--cream);font:400 18px 'Lilita One',sans-serif;letter-spacing:.5px;text-decoration:none;box-shadow:0 4px 0 #1a0e05}
+.switch a[aria-current=page]{background:var(--gold);color:#2a1606}
+.view[hidden],.switch[hidden]{display:none}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.choice{position:relative;display:flex;flex-direction:column;gap:10px;min-height:230px;padding:26px 24px 22px;border-radius:20px;border:4px solid var(--woodedge);text-decoration:none;box-shadow:0 7px 0 #1a0e05;transition:transform .15s}
+.choice:hover{transform:translateY(-3px)}.choice:active{transform:translateY(3px);box-shadow:0 3px 0 #1a0e05}
+.choice.run{background:var(--gold);color:#2a1606}
+.choice.find{background:repeating-linear-gradient(180deg,rgba(0,0,0,0) 0 46px,rgba(40,20,6,.3) 46px 48px),linear-gradient(180deg,var(--wood1),var(--wood2));color:var(--cream)}
+.choice h2{font-size:clamp(32px,4.5vw,46px);color:inherit;text-shadow:none}
+.choice.find h2{color:#fff;text-shadow:0 3px 0 #2f1a0a}
+.choice p{font-size:17px;font-weight:800;margin:0;max-width:34ch}
+.choice .go{margin-top:auto;align-self:flex-start;font:400 18px 'Lilita One',sans-serif;padding:10px 18px;border-radius:999px;border:3px solid var(--woodedge);background:#2f1a0a;color:var(--gold2)}
+.choice.find .go{background:var(--gold);color:#2a1606}
+.choice .big{position:absolute;right:18px;top:14px;font:400 64px/1 'Lilita One',sans-serif;opacity:.18}
+.choice .stat{font-weight:900;font-size:15px;opacity:.9}
+.vfoot{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:30px}
+@media(max-width:600px){.choices{grid-template-columns:1fr}.choice{min-height:190px}.switch a{font-size:16px}}
 </style>
 </head>
 <body>
@@ -165,11 +183,7 @@ dialog::backdrop{background:rgba(6,16,24,.78)}
     <div class="sign">
       <p class="kick">MVK alliance</p>
       <h1>Who should lead <span>MVK</span>?</h1>
-      <p>We are picking a new R5 and anyone in the alliance can run. Put yourself on the wall, read every pitch, find the candidate who matches what you want, then cast your vote in the game.</p>
-      <div class="acts">
-        <a class="btn red" id="runBtn" href="#run">Run for R5</a>
-        <a class="btn ghost" href="#match">Find your R5</a>
-      </div>
+      <p>We are picking a new R5 and anyone in the alliance can run. Put yourself forward, or find the candidate who matches what you want, then cast your vote in the game.</p>
       <p class="countdown" id="countdown" hidden></p>
       <div class="stamp" aria-hidden="true">R5?</div>
     </div>
@@ -177,7 +191,40 @@ dialog::backdrop{background:rgba(6,16,24,.78)}
   </div>
 </header>
 
+<nav class="switch" id="switch" aria-label="Choose what to do">
+  <a href="#run" data-v="run" id="swRun">Run for R5</a>
+  <a href="#find" data-v="find">Find your R5</a>
+</nav>
 <main>
+  <section class="band view" id="v-home">
+    <div class="wrap">
+      <div class="choices">
+        <a class="choice run" href="#run" id="chRun">
+          <span class="big" aria-hidden="true">R5</span>
+          <h2 id="chRunT">Run for R5</h2>
+          <p id="chRunP">Make your campaign poster, share your pitch, screenshots and video, and put yourself on the wall.</p>
+          <span class="go" id="chRunGo">Start my campaign</span>
+        </a>
+        <a class="choice find" href="#find">
+          <span class="big" aria-hidden="true">?</span>
+          <h2>Find your R5</h2>
+          <p>Tell us what matters to you, see who matches, and read every candidate's pitch.</p>
+          <span class="stat" id="chStat"></span>
+          <span class="go">Meet the candidates</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div class="view" id="v-find" hidden>
+  <section class="band matchsec" id="match">
+    <div class="wrap">
+      <div class="head"><h2>What matters to you?</h2><p>Tap a few and see who matches</p></div>
+      <div class="pick" id="mpick"></div>
+      <div class="mlist" id="mlist"></div>
+    </div>
+  </section>
+
   <section class="band" id="wall-sec">
     <div class="wrap">
       <div class="head">
@@ -186,18 +233,13 @@ dialog::backdrop{background:rgba(6,16,24,.78)}
       </div>
       <div class="tools" id="tools"></div>
       <div class="wall" id="wall"><p class="loading">Loading the wall…</p></div>
+      <div class="vfoot"><a class="btn red" href="#run" id="findRun">Run for R5 yourself</a></div>
     </div>
   </section>
+  </div>
 
-  <section class="band matchsec" id="match">
-    <div class="wrap">
-      <div class="head"><h2>Find your R5</h2><p>Tap what matters most to you and see who matches</p></div>
-      <div class="pick" id="mpick"></div>
-      <div class="mlist" id="mlist"></div>
-    </div>
-  </section>
 
-  <section class="band" id="run">
+  <div class="view" id="v-run" hidden><section class="band" id="run">
     <div class="wrap">
       <div class="head"><h2 id="runTitle">Run for R5</h2><p>Fill this in, watch your poster build, then put it on the wall.</p></div>
       <div class="build">
@@ -244,8 +286,9 @@ dialog::backdrop{background:rgba(6,16,24,.78)}
           <p class="note">Live preview of your poster</p>
         </div>
       </div>
+      <div class="vfoot"><a class="btn ghost" href="#find">See who else is running</a></div>
     </div>
-  </section>
+  </section></div>
 
   <section class="band" style="padding-top:0">
     <div class="wrap cols">
@@ -262,7 +305,7 @@ dialog::backdrop{background:rgba(6,16,24,.78)}
         <h3>How the vote works</h3>
         <ul>
           <li>Anyone in MVK can put themselves forward on this page</li>
-          <li>Read the pitches here and use Find your R5 to see who matches you</li>
+          <li>Tap Find your R5 to read the pitches and see who matches you</li>
           <li>Voting happens in the game, one vote per member</li>
           <li>Whoever wins the vote becomes R5</li>
         </ul>
@@ -391,7 +434,7 @@ function fillFrom(r){
 }
 function setMode(){
   const has=!!mine;$('mineNote').hidden=!has;$('withdraw').hidden=!has;$('save').textContent=has?'Save changes':'Put me on the wall';
-  $('runTitle').textContent=has?'Your candidacy':'Run for R5';$('runBtn').textContent=has?'Edit my candidacy':'Run for R5';
+  $('runTitle').textContent=has?'Your candidacy':'Run for R5';$('swRun').textContent=has?'My candidacy':'Run for R5';$('chRunT').textContent=has?'Your campaign':'Run for R5';$('chRunP').textContent=has?'You are on the wall. Update your pitch, pictures or video any time.':'Make your campaign poster, share your pitch, screenshots and video, and put yourself on the wall.';$('chRunGo').textContent=has?'Edit my candidacy':'Start my campaign';$('findRun').hidden=has;
 }
 
 const status=(t,bad)=>{const st=$('status');st.style.color=bad?'#ff8a6a':'var(--gold2)';st.textContent=t};
@@ -421,7 +464,7 @@ $('f').addEventListener('submit',async e=>{
     const wasNew=!mine;mine=data;fillFrom(mine);setMode();store.set('mvk-r5-draft',null);
     await refresh();
     status(wasNew?'You are on the wall! Good luck.':'Saved.');
-    if(wasNew)$('wall-sec').scrollIntoView({behavior:'smooth'});
+    if(wasNew)setTimeout(()=>{location.hash='find'},900);
   }catch(err){
     const m=String(err&&err.message||err);
     status(/anonymous/i.test(m)?'Sign-ups are not switched on yet. Tell Blairxx.':/size|large/i.test(m)?'A file was too big. Videos must be under 50MB.':'Something went wrong saving. Try again in a moment.',true);
@@ -447,9 +490,16 @@ async function refresh(){
   if(!sb){$('wall').innerHTML='<p class="loading">Could not load the wall. Check your signal and refresh.</p>';return}
   const{data,error}=await sb.from('candidates').select('*').order('created_at',{ascending:true});
   if(error){$('wall').innerHTML='<p class="loading">Could not load the wall right now. Try refreshing.</p>';return}
-  C=data.map(view);renderWall();renderMatch();
+  C=data.map(view);renderWall();renderMatch();$('chStat').textContent=C.length?`${C.length} ${C.length===1?'person is':'people are'} running`:'No one is running yet';
 }
 
+function route(){
+  const h=location.hash.slice(1);const v=h==='run'?'run':(h==='find'||h==='match')?'find':'home';
+  for(const id of ['home','run','find'])$('v-'+id).hidden=id!==v;$('switch').hidden=v==='home';
+  for(const a of $('switch').querySelectorAll('[data-v]'))a.toggleAttribute('aria-current',a.dataset.v===v),a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
+  if(v!=='home'){const t=$('switch').getBoundingClientRect().top+scrollY;scrollTo({top:t,behavior:'auto'})}else if(scrollY>0&&route.ran)scrollTo({top:$('v-home').getBoundingClientRect().top+scrollY-20,behavior:'auto'});route.ran=true;
+}
+addEventListener('hashchange',route);route();
 (async()=>{
   drawPv();renderMatch();setMode();
   if(!sb){refresh();return}
