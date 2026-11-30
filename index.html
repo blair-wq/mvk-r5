@@ -175,6 +175,11 @@ dialog::backdrop{background:rgba(6,16,24,.78)}
 .choice .stat{font-weight:900;font-size:15px;opacity:.9}
 .vfoot{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:30px}
 @media(max-width:600px){.choices{grid-template-columns:1fr}.choice{min-height:190px}.switch a{font-size:16px}}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.meta .chip{margin-top:0;border-radius:10px}
+.online{display:block;margin-top:8px;font-size:14px;line-height:1.35;font-weight:800;color:#5e3818}
+.online b{display:block;font:400 12px/1.2 'Lilita One',sans-serif;letter-spacing:.5px;color:#86542b;margin-bottom:2px}
+.tags .tagc{border-radius:8px;padding:4px 9px;line-height:1.25}
 </style>
 </head>
 <body>
@@ -354,7 +359,7 @@ function poster(c,i,live){
   const tag=live?'div':'button';const f=focus(c);
   const star=!live&&shortlist.has(c.key)?'<span class="star" aria-label="On your shortlist">★</span>':'';
   const you=!live&&me&&c.key===me?'<span class="you">You</span>':'';
-  return `<${tag} class="poster"${live?'':` type="button" data-i="${i}" style="animation-delay:${Math.min(i,12)*70}ms"`}><span class="pin"></span>${star}${you}<span class="ph">${photo(c)}</span><span class="nm">${esc(c.name||'Your name')}</span><span class="tg">${esc(c.tagline||'Your one-line pitch goes here')}</span>${c.cp||c.online?`<span>${c.cp?`<span class="chip">${esc(c.cp)} CP</span> `:''}${c.online?`<span class="chip">${esc(c.online)}</span>`:''}</span>`:''}${f.length?`<span class="tags">${f.map(k=>`<span class="tagc">${esc(TL[k])}</span>`).join('')}</span>`:''}${live?'':'<span class="more">Read their pitch</span>'}</${tag}>`;
+  return `<${tag} class="poster"${live?'':` type="button" data-i="${i}" style="animation-delay:${Math.min(i,12)*70}ms"`}><span class="pin"></span>${star}${you}<span class="ph">${photo(c)}</span><span class="nm">${esc(c.name||'Your name')}</span><span class="tg">${esc(c.tagline||'Your one-line pitch goes here')}</span>${c.cp?`<span class="meta"><span class="chip">${esc(c.cp)} CP</span></span>`:''}${c.online?`<span class="online"><b>Online</b>${esc(c.online)}</span>`:''}${f.length?`<span class="tags">${f.map(k=>`<span class="tagc">${esc(TL[k])}</span>`).join('')}</span>`:''}${live?'':'<span class="more">Read their pitch</span>'}</${tag}>`;
 }
 function renderWall(){
   const list=C.map((c,i)=>[c,i]).filter(([c])=>!onlyShort||shortlist.has(c.key));
