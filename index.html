@@ -285,7 +285,7 @@ const CONFIG={
   closesLabel:'Sign-ups close in'
 };
 const PHASES=['Sign-ups open','Campaigning','Voting in game','New R5 announced'];
-const TAGS=[['events','Events and war'],['active','Always online'],['recruit','Recruiting'],['fair','Fair and calm'],['growth','Growth tips'],['social','Fun and social']];
+const TAGS=[['events','Events and war'],['rallies','Leading rallies'],['defence','Defence and walls'],['strategy','Strategy and planning'],['active','Always online'],['comms','Clear communication'],['recruit','Recruiting'],['newbies','Helping new players'],['growth','Growth tips'],['teamwork','Working with R4s'],['fair','Fair and calm'],['rules','Clear alliance rules'],['diplomacy','Diplomacy with other alliances'],['social','Fun and social']];
 const TL=Object.fromEntries(TAGS);
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -438,7 +438,7 @@ $('withdraw').addEventListener('click',async()=>{
     const{error}=await sb.from('candidates').delete().eq('id',me);if(error)throw error;
     const{data:files}=await sb.storage.from('media').list(me,{limit:100});
     if(files&&files.length)await sb.storage.from('media').remove(files.map(f=>`${me}/${f.name}`));
-    mine=null;setMode();status('You have withdrawn. Your poster is off the wall.');await refresh();
+    mine=null;fillFrom({});$('i-photo').value='';$('i-vfile').value='';store.set('mvk-r5-draft',null);setMode();drawPv();status('You have withdrawn. Your poster is off the wall.');await refresh();
   }catch(err){status('Could not withdraw. Try again in a moment.',true);console.error(err)}
   finally{b.disabled=false;b.textContent='Withdraw'}
 });
